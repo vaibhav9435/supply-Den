@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supply Den — Dashboard</title>
+
+  <!-- Quick Tailwind CDN for preview. Replace with your build pipeline in production. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config for the CDN preview: prefer 'class' dark mode so we keep control in markup.
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg-900': '#0b1020',
+            'card-800': '#0f1724',
+            'muted': '#94a3b8',
+            'accent': '#7c3aed'
+          }
+        }
+      }
+    }
+  </script>
+  <meta name="description" content="Supply Den — modern dark SaaS dashboard" />
+</head>
+<body class="bg-bg-900 text-slate-200 antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-72 hidden md:flex flex-col bg-card-800 border-r border-slate-800 p-4 gap-6">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-md bg-gradient-to-br from-accent to-indigo-600 flex items-center justify-center font-bold">SD</div>
+        <div>
+          <h1 class="text-lg font-semibold">Supply Den</h1>
+          <p class="text-xs text-muted">Inventory & procurement</p>
+        </div>
+      </div>
+
+      <nav class="flex-1">
+        <ul class="space-y-1">
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800 transition">
+              <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-sm">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md bg-slate-800 text-indigo-200">
+              <svg class="w-5 h-5 text-indigo-200" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-sm font-medium">Shipments</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800 transition">
+              <svg class="w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M7 7h10v10H7z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-sm">Inventory</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-slate-800 transition">
+              <svg class="w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 8v8M8 12h8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="text-sm">Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-auto text-xs text-muted">
+        <div>Workspace: <span class="text-sm text-slate-200">Supply Team</span></div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="flex-1 flex flex-col">
+      <!-- Topbar -->
+      <header class="flex items-center justify-between gap-4 px-4 py-3 border-b border-slate-800 bg-gradient-to-b from-transparent to-[rgba(255,255,255,0.01)] sticky top-0 z-10">
+        <div class="flex items-center gap-3">
+          <!-- Mobile menu button -->
+          <button class="md:hidden p-2 rounded-md hover:bg-slate-800">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <form class="hidden sm:flex items-center bg-slate-800 rounded-md px-3 py-2 gap-2 w-[520px] max-w-full">
+            <svg class="w-4 h-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 21l-4.35-4.35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="10.5" r="6.5" stroke-width="1.5"/></svg>
+            <input type="search" placeholder="Search orders, items, suppliers..." class="bg-transparent placeholder:text-muted text-sm w-full outline-none" aria-label="Search"/>
+          </form>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-2 px-3 py-2 bg-slate-800 rounded-md text-sm hover:bg-slate-700">
+            <svg class="w-4 h-4 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 6v6l4 2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Notifications</span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <img src="https://avatars.githubusercontent.com/u/9919?v=4" alt="avatar" class="w-9 h-9 rounded-full ring-1 ring-slate-700"/>
+            <div class="hidden sm:block text-right">
+              <div class="text-sm font-medium">Vaibhav</div>
+              <div class="text-xs text-muted">Admin</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard body -->
+      <main class="p-6 space-y-6">
+        <!-- KPI cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 bg-card-800 rounded-xl border border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Total Orders</div>
+                <div class="text-2xl font-semibold">1,824</div>
+              </div>
+              <div class="p-3 rounded-lg bg-gradient-to-br from-indigo-600 to-accent">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-muted">+12% since last week</div>
+          </div>
+
+          <div class="p-4 bg-card-800 rounded-xl border border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Open Shipments</div>
+                <div class="text-2xl font-semibold">52</div>
+              </div>
+              <div class="p-3 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-muted">2 delayed</div>
+          </div>
+
+          <div class="p-4 bg-card-800 rounded-xl border border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Low Stock Items</div>
+                <div class="text-2xl font-semibold">34</div>
+              </div>
+              <div class="p-3 rounded-lg bg-gradient-to-br from-rose-500 to-pink-500">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-muted">Restock recommended</div>
+          </div>
+
+          <div class="p-4 bg-card-800 rounded-xl border border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Monthly Spend</div>
+                <div class="text-2xl font-semibold">$24,300</div>
+              </div>
+              <div class="p-3 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-400">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-muted">—3% vs last month</div>
+          </div>
+        </section>
+
+        <!-- Main grid: table + sidebar widgets -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Table / List -->
+          <div class="lg:col-span-2 bg-card-800 rounded-xl border border-slate-800 p-4 overflow-auto">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-lg font-semibold">Recent Orders</h2>
+              <div class="flex items-center gap-2">
+                <label class="text-sm text-muted">Filter</label>
+                <select class="bg-slate-900 text-sm px-3 py-1 rounded-md border border-slate-800">
+                  <option>All</option>
+                  <option>Open</option>
+                  <option>Shipped</option>
+                </select>
+                <button class="px-3 py-2 bg-indigo-600 text-sm rounded-md hover:bg-indigo-500">New Order</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-left">
+                <thead class="text-xs text-muted uppercase">
+                  <tr>
+                    <th class="py-2 px-3">Order</th>
+                    <th class="py-2 px-3">Client</th>
+                    <th class="py-2 px-3">Items</th>
+                    <th class="py-2 px-3">Status</th>
+                    <th class="py-2 px-3">ETA</th>
+                    <th class="py-2 px-3">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800">
+                  <tr class="hover:bg-slate-900">
+                    <td class="py-3 px-3 font-medium">#3102</td>
+                    <td class="py-3 px-3">Acme Co.</td>
+                    <td class="py-3 px-3">12</td>
+                    <td class="py-3 px-3">
+                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-900 border border-slate-700">Open</span>
+                    </td>
+                    <td class="py-3 px-3 text-muted">2026-01-02</td>
+                    <td class="py-3 px-3 font-semibold">$1,234</td>
+                  </tr>
+
+                  <tr class="hover:bg-slate-900">
+                    <td class="py-3 px-3 font-medium">#3099</td>
+                    <td class="py-3 px-3">Global Parts</td>
+                    <td class="py-3 px-3">6</td>
+                    <td class="py-3 px-3">
+                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-slate-900 border border-slate-700 text-amber-300">Shipped</span>
+                    </td>
+                    <td class="py-3 px-3 text-muted">2025-12-30</td>
+                    <td class="py-3 px-3 font-semibold">$598</td>
+                  </tr>
+
+                  <!-- More rows... -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 flex justify-between text-sm text-muted">
+              <div>Showing 1–10 of 184</div>
+              <div class="flex items-center gap-2">
+                <button class="px-2 py-1 rounded-md bg-slate-900 border border-slate-800">Prev</button>
+                <button class="px-2 py-1 rounded-md bg-slate-900 border border-slate-800">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column widgets -->
+          <aside class="space-y-4">
+            <div class="bg-card-800 rounded-xl border border-slate-800 p-4">
+              <h3 class="text-sm font-medium mb-2">Quick Actions</h3>
+              <div class="flex flex-col gap-2">
+                <button class="w-full text-left px-3 py-2 rounded-md bg-slate-900 hover:bg-slate-800">Create shipment</button>
+                <button class="w-full text-left px-3 py-2 rounded-md bg-slate-900 hover:bg-slate-800">Add inventory</button>
+                <button class="w-full text-left px-3 py-2 rounded-md bg-slate-900 hover:bg-slate-800">Generate report</button>
+              </div>
+            </div>
+
+            <div class="bg-card-800 rounded-xl border border-slate-800 p-4">
+              <h3 class="text-sm font-medium mb-2">Recent Activity</h3>
+              <ul class="text-sm space-y-3 text-muted">
+                <li><span class="text-slate-200">John</span> updated <span class="text-slate-200">Order #3099</span></li>
+                <li><span class="text-slate-200">Procurement</span> created a purchase order</li>
+                <li><span class="text-slate-200">System</span> synced with carrier API</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="px-6 py-4 text-sm text-muted border-t border-slate-800">
+        © 2025 Supply Den. All rights reserved.
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
